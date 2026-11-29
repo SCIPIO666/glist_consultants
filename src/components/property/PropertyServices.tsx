@@ -262,9 +262,9 @@ export function PropertyServices() {
               >
                 <div
                   data-service-disc
-                  className="service-glass-disc relative grid size-full place-items-center overflow-hidden rounded-full border border-white/35 p-7 text-center backdrop-blur-lg backdrop-saturate-150 shadow-[0_30px_80px_-24px_rgba(0,0,0,.6),inset_0_0_60px_rgba(255,255,255,.08)] transition-shadow duration-500 ease-out hover:shadow-[0_60px_120px_-24px_rgba(0,0,0,.75),0_0_90px_rgba(228,32,43,.35),inset_0_0_70px_rgba(255,255,255,.12)] sm:p-10 lg:backdrop-blur-xl"
+                  className="service-glass-disc relative grid size-full place-items-center overflow-hidden rounded-full border border-white/35 p-7 text-center backdrop-blur-2xl backdrop-saturate-150 backdrop-brightness-[0.8] shadow-[0_30px_80px_-24px_rgba(0,0,0,.6),inset_0_1px_0_rgba(255,255,255,.4),inset_0_0_60px_rgba(255,255,255,.07)] transition-shadow duration-500 ease-out hover:shadow-[0_60px_120px_-24px_rgba(0,0,0,.75),0_0_90px_rgba(228,32,43,.35),inset_0_0_70px_rgba(255,255,255,.12)] sm:p-10 lg:backdrop-blur-xl"
                   style={{
-                    background: "radial-gradient(circle at 28% 18%, rgba(255,255,255,.26), transparent 38%), linear-gradient(145deg, rgba(176,18,32,.9), rgba(88,6,18,.93) 55%, rgba(140,14,28,.9))",
+                    background: "radial-gradient(circle at 28% 18%, rgba(255,255,255,.34), transparent 40%), linear-gradient(145deg, rgba(228,32,43,.58), rgba(170,14,28,.5) 55%, rgba(210,26,40,.56))",
                   }}
                 >
                 <div data-service-content className="relative z-10 mx-auto flex w-full max-w-[28rem] flex-col items-center">
