@@ -4,9 +4,10 @@ import { useRef, useState, type PointerEvent } from "react";
 import { gsap, ScrollTrigger, mq, useGSAP } from "@/lib/gsap";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { Button } from "@/components/ui/Button";
-import { ArrowRight } from "@/components/ui/icons";
+import { WhatsApp } from "@/components/ui/icons";
 import { DashField } from "@/components/ui/DashField";
 import { propertyServices as copy } from "@/data/propertyServices";
+import { serviceWhatsappUrl } from "@/data/whatsappTemplates";
 
 type ServiceDisc = HTMLElement & { __serviceIndex?: number };
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -162,21 +163,29 @@ export function PropertyServices() {
       .to(panels, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }, "+=0.8");
   };
 
-  /** Hover: the glass disc turns a full sideways flip and lifts; leaving settles it back. */
+  /** Hover: the disc lifts and tilts gently toward the pointer. Text stays upright and the glass blur stays intact. */
+  const canTilt = (e: PointerEvent) =>
+    e.pointerType === "mouse" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const flipIn = (el: HTMLElement, e: PointerEvent) => {
-    if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.to(el, { scale: 1.045, duration: 0.6, ease: "power2.out", overwrite: "auto" });
-    if (el.dataset.flipping) return;
-    el.dataset.flipping = "1";
+    if (!canTilt(e)) return;
+    gsap.to(el, { scale: 1.04, duration: 0.5, ease: "power2.out", overwrite: "auto" });
+  };
+  const tilt = (el: HTMLElement, e: PointerEvent) => {
+    if (!canTilt(e)) return;
+    const r = el.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width - 0.5) * 2; // -1 .. 1
+    const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
     gsap.to(el, {
-      rotationY: 360,
-      transformPerspective: 1500,
-      duration: 1.2,
-      ease: "power3.inOut",
-      onComplete: () => { gsap.set(el, { rotationY: 0 }); delete el.dataset.flipping; },
+      rotationY: x * 9,
+      rotationX: -y * 9,
+      transformPerspective: 1100,
+      duration: 0.5,
+      ease: "power2.out",
+      overwrite: "auto",
     });
   };
-  const flipOut = (el: HTMLElement) => gsap.to(el, { scale: 1, duration: 0.7, ease: "power2.out", overwrite: "auto" });
+  const flipOut = (el: HTMLElement) =>
+    gsap.to(el, { scale: 1, rotationX: 0, rotationY: 0, duration: 0.8, ease: "elastic.out(1, 0.6)", overwrite: "auto" });
 
   return (
     <section
@@ -202,7 +211,7 @@ export function PropertyServices() {
                 type="button"
                 onClick={() => jumpTo(index)}
                 aria-current={active === index ? "step" : undefined}
-                className={`group flex min-w-0 items-start gap-2.5 text-left text-[0.8rem] leading-snug transition-colors duration-300 sm:text-[0.95rem] lg:text-[clamp(1rem,1.3vw,1.25rem)] ${active === index ? "text-white" : "text-white/45 hover:text-white/85"}`}
+                className={`group flex min-w-0 items-start gap-2.5 rounded-xl border px-3 py-2 text-left text-[0.8rem] leading-snug transition-[color,background-color,border-color,box-shadow] duration-300 sm:text-[0.95rem] lg:px-4 lg:py-2.5 lg:text-[clamp(1rem,1.3vw,1.25rem)] ${active === index ? "border-white/30 bg-gradient-to-r from-kra/40 via-white/[0.12] to-white/[0.06] text-white shadow-[0_10px_30px_-12px_rgba(0,0,0,.6),inset_0_1px_0_rgba(255,255,255,.35)] backdrop-blur-md" : "border-transparent text-white/55 hover:border-white/15 hover:bg-white/[0.05] hover:text-white/90"}`}
               >
                 <span className={`mt-[0.62em] h-px shrink-0 transition-all duration-300 ${active === index ? "w-5 bg-kra" : "w-3 bg-white/30 group-hover:w-4"}`} />
                 <span>{item.title}</span>
@@ -247,25 +256,37 @@ export function PropertyServices() {
               <div
                 data-service-flip
                 onPointerEnter={(e) => flipIn(e.currentTarget, e)}
+                onPointerMove={(e) => tilt(e.currentTarget, e)}
                 onPointerLeave={(e) => flipOut(e.currentTarget)}
-                className="pointer-events-auto relative aspect-square w-[min(78vw,66svh,34rem)] lg:w-[min(48vw,70svh,42rem)] flat:mx-auto"
+                className={`relative aspect-square w-[min(78vw,66svh,34rem)] lg:w-[min(48vw,70svh,42rem)] flat:pointer-events-auto flat:mx-auto ${active === index ? "pointer-events-auto" : "pointer-events-none"}`}
               >
                 <div
                   data-service-disc
-                  className="service-glass-disc relative grid size-full place-items-center overflow-hidden rounded-full bg-white/[0.12] p-7 text-center backdrop-blur-lg backdrop-saturate-150 shadow-[0_30px_80px_-24px_rgba(0,0,0,.5),inset_0_0_60px_rgba(255,255,255,.06)] transition-shadow duration-500 ease-out hover:shadow-[0_60px_120px_-24px_rgba(0,0,0,.7),0_0_90px_rgba(74,144,226,.22),inset_0_0_70px_rgba(255,255,255,.1)] sm:p-10 lg:backdrop-blur-xl"
+                  className="service-glass-disc relative grid size-full place-items-center overflow-hidden rounded-full border border-white/35 p-7 text-center backdrop-blur-lg backdrop-saturate-150 shadow-[0_30px_80px_-24px_rgba(0,0,0,.6),inset_0_0_60px_rgba(255,255,255,.08)] transition-shadow duration-500 ease-out hover:shadow-[0_60px_120px_-24px_rgba(0,0,0,.75),0_0_90px_rgba(228,32,43,.35),inset_0_0_70px_rgba(255,255,255,.12)] sm:p-10 lg:backdrop-blur-xl"
                   style={{
-                    background: "radial-gradient(circle at 28% 18%, rgba(255,255,255,.24), transparent 40%), linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.05) 55%, rgba(255,255,255,.1))",
+                    background: "radial-gradient(circle at 28% 18%, rgba(255,255,255,.26), transparent 38%), linear-gradient(145deg, rgba(176,18,32,.9), rgba(88,6,18,.93) 55%, rgba(140,14,28,.9))",
                   }}
                 >
                 <div data-service-content className="relative z-10 mx-auto flex w-full max-w-[28rem] flex-col items-center">
-                  <span className="mb-4 font-mono text-[0.65rem] uppercase tracking-[0.24em] text-kra sm:mb-6">
-                    {pad(index + 1)} <span className="text-white/40">/ {pad(total)}</span>
+                  <span className="mb-4 font-mono text-[0.65rem] uppercase tracking-[0.24em] text-white sm:mb-6">
+                    {pad(index + 1)} <span className="text-white/65">/ {pad(total)}</span>
                   </span>
-                  <h3 className="text-[clamp(1.2rem,2.4vw,2.35rem)] font-medium leading-[1.08] tracking-[-0.045em] text-white">{item.title}</h3>
-                  <p className="mt-4 max-w-[34ch] text-[clamp(0.86rem,1.08vw,1.04rem)] leading-[1.8] text-white/85 sm:mt-5">{item.text}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-[0.58rem] uppercase tracking-[0.2em] text-kra sm:mt-7">
-                    Managed with care <ArrowRight className="size-3" />
-                  </span>
+                  <h3 className="text-[clamp(1.2rem,2.4vw,2.35rem)] font-medium leading-[1.08] tracking-[-0.045em] text-white [text-shadow:0_2px_14px_rgba(60,0,10,.55)]">{item.title}</h3>
+                  <p className="mt-4 max-w-[34ch] text-[clamp(0.86rem,1.08vw,1.04rem)] leading-[1.7] text-white [text-shadow:0_1px_10px_rgba(60,0,10,.6)] sm:mt-5">{item.text}</p>
+                  <div className="mt-5 flex items-center justify-center gap-3 sm:mt-7">
+                    <Button href="/contact?service=property-management" size="sm" arrow className="ring-2 ring-white/70">
+                      Enquire about this service
+                    </Button>
+                    <a
+                      href={serviceWhatsappUrl("property-management", item.title)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Chat on WhatsApp about ${item.title}`}
+                      className="inline-flex size-10 items-center justify-center rounded-full bg-whatsapp text-xl text-night-deep shadow-lift ring-2 ring-white/70 transition-transform duration-300 hover:scale-110"
+                    >
+                      <WhatsApp />
+                    </a>
+                  </div>
                 </div>
                 </div>
               </div>
