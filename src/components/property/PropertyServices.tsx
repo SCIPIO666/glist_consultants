@@ -268,13 +268,16 @@ export function PropertyServices() {
                   }}
                 >
                 <div data-service-content className="relative z-10 mx-auto flex w-full max-w-[28rem] flex-col items-center">
-                  <span className="mb-4 font-mono text-[0.65rem] uppercase tracking-[0.24em] text-white sm:mb-6">
-                    {pad(index + 1)} <span className="text-white/65">/ {pad(total)}</span>
+                  {/* Soft dark pool behind the text: the middle stays readable while the rim stays bright glass */}
+                  <span aria-hidden className="pointer-events-none absolute -inset-x-6 -inset-y-8 -z-10 rounded-full bg-[radial-gradient(closest-side,rgba(40,0,8,.5),transparent)]" />
+                  <span className="mb-3 font-mono text-[0.65rem] uppercase tracking-[0.24em] text-white/70 sm:mb-4">
+                    {pad(index + 1)} <span className="text-white/50">/ {pad(total)}</span>
                   </span>
-                  <h3 className="text-[clamp(1.2rem,2.4vw,2.35rem)] font-medium leading-[1.08] tracking-[-0.045em] text-white [text-shadow:0_2px_14px_rgba(60,0,10,.55)]">{item.title}</h3>
-                  <p className="mt-4 max-w-[34ch] text-[clamp(0.86rem,1.08vw,1.04rem)] leading-[1.7] text-white [text-shadow:0_1px_10px_rgba(60,0,10,.6)] sm:mt-5">{item.text}</p>
-                  <div className="mt-5 flex items-center justify-center gap-3 sm:mt-7">
-                    <Button href="/contact?service=property-management" size="sm" arrow className="ring-2 ring-white/70">
+                  <h3 className="text-[clamp(1.3rem,2.5vw,2.45rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-white [text-shadow:0_2px_16px_rgba(40,0,8,.7)]">{item.title}</h3>
+                  <span aria-hidden className="mt-4 h-0.5 w-10 rounded-full bg-white/70 sm:mt-5" />
+                  <p className="mt-4 max-w-[34ch] text-[clamp(0.94rem,1.1vw,1.06rem)] font-normal leading-[1.65] text-white/95 [text-shadow:0_1px_10px_rgba(40,0,8,.75)] sm:mt-5">{item.text}</p>
+                  <div className="mt-7 flex items-center justify-center gap-3 sm:mt-9">
+                    <Button href="/contact?service=property-management" size="sm" arrow className="bg-white! text-kra-deep! shadow-lift hover:bg-mist!">
                       Enquire about this service
                     </Button>
                     <a
