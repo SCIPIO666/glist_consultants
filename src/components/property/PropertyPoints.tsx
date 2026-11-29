@@ -3,8 +3,6 @@
 import { useRef, type CSSProperties } from "react";
 import { gsap, mq, SplitText, useGSAP } from "@/lib/gsap";
 import { Button } from "@/components/ui/Button";
-import { WhatsApp } from "@/components/ui/icons";
-import { serviceWhatsappUrl } from "@/data/whatsappTemplates";
 import { propertyValue as copy } from "@/data/propertyValue";
 import { pointIcons } from "./PropertyPointIcons";
 
@@ -189,15 +187,6 @@ export function PropertyPoints() {
 
           <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
             <Button href="/contact?service=property-management" size="lg" arrow>Book a consultation</Button>
-            <a
-              href={serviceWhatsappUrl("property-management")}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp about property management"
-              className="inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-3xl text-night-deep shadow-lift transition-transform duration-300 hover:scale-110"
-            >
-              <WhatsApp />
-            </a>
           </div>
       </div>
     </section>
